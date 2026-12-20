@@ -1,0 +1,72 @@
+<main>
+  <section class="hero">
+    <div class="container py-5">
+      <div class="row align-items-center min-vh-50">
+        <div class="col-lg-7 text-white">
+          <p class="text-uppercase fw-bold text-danger">New arrivals</p>
+          <h1 class="display-3 fw-bold">Find the car that moves you.</h1>
+          <p class="lead">Explore trusted brands, compare prices, and build your perfect garage.</p>
+          <a routerLink="/cars" class="btn btn-danger btn-lg"
+            >Browse cars <i class="fa-solid fa-arrow-right ms-2"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <p class="text-danger fw-bold mb-1">Top picks</p>
+        <h2>Featured cars</h2>
+      </div>
+      <a routerLink="/cars" class="btn btn-outline-dark">View all</a>
+    </div>
+    @if (carsService.loading()) {
+      <div class="text-center py-5"><div class="spinner-border text-danger"></div></div>
+    } @else if (carsService.error()) {
+      <div class="alert alert-danger">
+        {{ carsService.error() }}
+        <button class="btn btn-sm btn-outline-danger ms-2" (click)="carsService.load()">
+          Retry
+        </button>
+      </div>
+    } @else {
+      <div class="row g-4">
+        @for (car of featured(); track car.id) {
+          <div class="col-sm-6 col-lg-3"><app-car-card [car]="car" /></div>
+        }
+      </div>
+    }
+  </section>
+  <section class="bg-light py-5">
+    <div class="container">
+      <h2 class="mb-4">Browse by category</h2>
+      <div class="row g-3">
+        @for (category of brandsService.categories(); track category.id) {
+          <div class="col-6 col-md-3">
+            <a
+              [routerLink]="['/cars']"
+              [queryParams]="{ category: category.name }"
+              class="category-card"
+              ><img [src]="category.imgUrl" [alt]="category.name" /><span>{{
+                category.name
+              }}</span></a
+            >
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="container py-5">
+    <h2 class="mb-4">Popular brands</h2>
+    <div class="row g-3">
+      @for (brand of brandsService.brands(); track brand.id) {
+        <div class="col-6 col-md">
+          <a [routerLink]="['/cars']" [queryParams]="{ brand: brand.name }" class="brand-card">{{
+            brand.name
+          }}</a>
+        </div>
+      }
+    </div>
+  </section>
+</main>

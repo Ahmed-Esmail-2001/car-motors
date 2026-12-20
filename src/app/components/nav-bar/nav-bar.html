@@ -1,0 +1,76 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home" aria-label="CarMotors home"
+      ><span class="brand-mark">CM</span> CarMotors</a
+    >
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      aria-controls="main-nav"
+      aria-label="Toggle navigation"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div id="main-nav" class="collapse navbar-collapse" [class.show]="open()">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="open.set(false)"
+            >Home</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/cars" routerLinkActive="active" (click)="open.set(false)"
+            >Cars</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/brands"
+            routerLinkActive="active"
+            (click)="open.set(false)"
+            >Brands</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/about"
+            routerLinkActive="active"
+            (click)="open.set(false)"
+            >About</a
+          >
+        </li>
+        @if (auth.isAdmin()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin" routerLinkActive="active">Admin</a>
+          </li>
+        }
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <a routerLink="/wishlist" class="icon-link" aria-label="Wishlist"
+          ><i class="fa-regular fa-heart"></i
+          ><span class="badge-count">{{ wishlist.count() }}</span></a
+        >
+        <a routerLink="/cart" class="icon-link" aria-label="Shopping cart"
+          ><i class="fa-solid fa-cart-shopping"></i
+          ><span class="badge-count">{{ cart.count() }}</span></a
+        >
+        @if (auth.isLoggedIn()) {
+          <span class="username">{{ auth.currentUser()?.username }}</span><button
+            class="btn btn-outline-light btn-sm"
+            type="button"
+            (click)="logout()"
+          >
+            Logout
+          </button>
+        } @else {
+          <a routerLink="/login" class="btn btn-outline-light btn-sm">Login</a
+          ><a routerLink="/register" class="btn btn-danger btn-sm">Register</a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,75 @@
+<main class="container py-5">
+  <h1 class="mb-4">Checkout</h1>
+
+  @if (confirmed()) {
+    <div class="empty-state">
+      <i class="fa-solid fa-circle-check"></i>
+      <h2>Order confirmed</h2>
+      <p>
+        Your order ID is
+        <strong>{{ confirmed() }}</strong>
+        .
+      </p>
+      <a routerLink="/orders" class="btn btn-danger">View orders</a>
+    </div>
+  } @else if (cart.items().length === 0) {
+    <div class="empty-state">
+      <h2>Your cart is empty</h2>
+      <a routerLink="/cars" class="btn btn-danger">Browse cars</a>
+    </div>
+  } @else {
+    <div class="row g-4">
+      <section class="col-lg-7">
+        <div class="summary-card">
+          <h2 class="h4">Shipping address</h2>
+
+          @if (error()) {
+            <div class="alert alert-danger">{{ error() }}</div>
+          }
+
+          <form [formGroup]="form" (ngSubmit)="placeOrder()">
+            <label class="form-label" for="city">City</label>
+            <input id="city" class="form-control" formControlName="city" />
+
+            <label class="form-label mt-3" for="phone">Phone</label>
+            <input id="phone" class="form-control" formControlName="phone" />
+
+            <label class="form-label mt-3" for="details">Address details</label>
+            <textarea
+              id="details"
+              class="form-control"
+              rows="3"
+              formControlName="details"
+            ></textarea>
+
+            <button
+              class="btn btn-danger w-100 mt-3"
+              type="submit"
+              [disabled]="form.invalid || submitting()"
+            >
+              {{ submitting() ? 'Placing order...' : 'Place order' }}
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="col-lg-5">
+        <div class="summary-card">
+          <h2 class="h4">Order summary</h2>
+          @for (item of cart.items(); track item.carId) {
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <span>{{ item.name }} × {{ item.quantity }}</span>
+              <strong>
+                {{ item.price * item.quantity | currency: 'USD' : 'symbol' : '1.0-0' }}
+              </strong>
+            </div>
+          }
+          <div class="d-flex justify-content-between mt-3 h5">
+            <span>Total</span>
+            <strong>{{ cart.subtotal() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  }
+</main>

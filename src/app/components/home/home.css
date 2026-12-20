@@ -1,0 +1,67 @@
+.home {
+  position: relative;
+}
+/* overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+/* background image */
+.bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+/* content */
+.z-2 {
+  position: relative;
+  z-index: 2;
+}
+.home-content {
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+:host {
+  display: block;
+}
+.hero {
+  min-height: 520px;
+  background: #171717 url('/images/landing.png') center/cover no-repeat;
+  box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.48);
+}
+.min-vh-50 {
+  min-height: 520px;
+}
+.category-card,
+.brand-card {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #ddd;
+  color: #171717;
+  text-transform: capitalize;
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+}
+.category-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+.category-card span {
+  position: relative;
+  color: white;
+}

@@ -1,59 +1,51 @@
-# CarMotors
+# Car Motors
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+A car showroom web app built with Angular 20 and Bootstrap.
 
-## Development server
+**Live demo:** _coming soon_
 
-To start a local development server, run:
+![App screenshot](docs/screenshot.png)
+
+## Features
+
+- Browse cars in a car card list
+- Login and register
+- Roles for users (for example, customer)
+- Protected requests with an auth interceptor
+- Unit tests for the fake backend
+
+## Important Note
+
+This project has **no real backend**. A fake backend interceptor (`fake-backend.interceptor.ts`) handles the API requests inside the browser. All data and login tokens are mock data made for demo and learning.
+
+## Tech Stack
+
+- Angular 20 (standalone components, HTTP interceptors)
+- TypeScript
+- Bootstrap 5
+- Font Awesome
+- RxJS
+- Jasmine and Karma for tests
+
+## Getting Started
+
+### Requirements
+
+- Node.js 20 or newer
+- npm
+
+### Run the project
 
 ```bash
+git clone https://github.com/Ahmed-Esmail-2001/car-motors.git
+cd car-motors
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/` in your browser.
 
-## Code scaffolding
+## Author
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Ahmed Esmail**, Software Engineer
+[LinkedIn](https://www.linkedin.com/in/ahmed-mohamed-esmail2001) | [GitHub](https://github.com/Ahmed-Esmail-2001)

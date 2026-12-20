@@ -1,0 +1,128 @@
+<main class="container py-5">
+  <header class="mb-4">
+    <p class="text-danger fw-bold mb-1">Marketplace</p>
+    <h1>Explore cars</h1>
+  </header>
+  <div class="row g-4">
+    <aside class="col-lg-3">
+      <div class="filter-panel">
+        <label class="form-label" for="search">Search</label>
+        <input
+          id="search"
+          class="form-control"
+          [value]="search()"
+          (input)="onSearchInput($event)"
+          placeholder="Name or brand"
+        />
+        <label class="form-label mt-3" for="brand">Brand</label>
+        <select
+          id="brand"
+          class="form-select"
+          [value]="brand()"
+          (change)="onSelectChange('brand', $event)"
+        >
+          <option value="">All brands</option>
+          @for (brand of brandsService.brands(); track brand.id) {
+            <option [value]="brand.name">{{ brand.name }}</option>
+          }
+        </select>
+        <label class="form-label mt-3" for="category">Category</label>
+        <select
+          id="category"
+          class="form-select"
+          [value]="category()"
+          (change)="onSelectChange('category', $event)"
+        >
+          <option value="">All categories</option>
+          @for (category of brandsService.categories(); track category.id) {
+            <option [value]="category.name">{{ category.name }}</option>
+          }
+        </select>
+        <label class="form-label mt-3" for="price"
+          >Maximum price: {{ maxPrice() | currency: 'USD' : 'symbol' : '1.0-0' }}</label
+        >
+        <input
+          id="price"
+          type="range"
+          class="form-range"
+          min="15000"
+          [max]="priceLimit()"
+          step="1000"
+          [value]="maxPrice()"
+          (input)="onRangeChange($event)"
+        />
+        <div class="form-check mt-3">
+          <input
+            id="stock"
+            class="form-check-input"
+            type="checkbox"
+            [checked]="inStock()"
+            (change)="onStockChange($event)"
+          /><label class="form-check-label" for="stock">In stock only</label>
+        </div>
+        <button class="btn btn-outline-dark w-100 mt-3" type="button" (click)="reset()">
+          Reset filters
+        </button>
+      </div>
+    </aside>
+    <section class="col-lg-9">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <p class="mb-0">
+          <strong>{{ filtered().length }}</strong> results
+        </p>
+        <label for="sort"
+          >Sort
+          <select
+            id="sort"
+            class="form-select d-inline-block w-auto ms-2"
+            [value]="sort()"
+            (change)="onSelectChange('sort', $event)"
+          >
+            <option value="rating">Top rated</option>
+            <option value="priceAsc">Price: low to high</option>
+            <option value="priceDesc">Price: high to low</option>
+            <option value="newest">Newest year</option>
+          </select>
+        </label>
+      </div>
+      @if (carsService.loading()) {
+        <div class="text-center py-5"><div class="spinner-border text-danger"></div></div>
+      } @else if (carsService.error()) {
+        <div class="alert alert-danger">
+          {{ carsService.error() }}
+          <button class="btn btn-sm btn-outline-danger" (click)="carsService.load()">Retry</button>
+        </div>
+      } @else if (paged().length === 0) {
+        <div class="empty-state">
+          <i class="fa-solid fa-magnifying-glass mb-3"></i>
+          <h2>No cars found</h2>
+          <p>Try changing your filters.</p>
+          <button class="btn btn-danger" (click)="reset()">Reset filters</button>
+        </div>
+      } @else {
+        <div class="row g-4">
+          @for (car of paged(); track car.id) {
+            <div class="col-sm-6 col-xl-4"><app-car-card [car]="car" /></div>
+          }
+        </div>
+        @if (totalPages() > 1) {
+          <nav class="mt-4" aria-label="Cars pagination">
+            <ul class="pagination justify-content-center">
+              <li class="page-item" [class.disabled]="page() === 1">
+                <button class="page-link" (click)="goPage(page() - 1)">Previous</button>
+              </li>
+              @for (pageNumber of [].constructor(totalPages()); track $index) {
+                <li class="page-item" [class.active]="page() === $index + 1">
+                  <button class="page-link" (click)="goPage($index + 1)">{{ $index + 1 }}</button>
+                </li>
+              }
+              <li class="page-item" [class.disabled]="page() === totalPages()">
+                <button class="page-link" (click)="goPage(page() + 1)">Next</button>
+              </li>
+            </ul>
+          </nav>
+        }
+      }
+    </section>
+  </div>
+</main>

@@ -1,1 +1,172 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --main-color: #d62828;
+  --dark-color: #171717;
+  --light-color: #f4f5f7;
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  --font-family: Arial, Helvetica, sans-serif;
+  --rating-color: #ffc908;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: #171717;
+  background: white;
+}
+a {
+  text-decoration: none;
+}
+a:not(.btn):not(.navbar-brand):not(.icon-link):not(.category-card):not(.brand-card):not(.nav-link) {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #ff7b7b;
+  outline-offset: 3px;
+}
+.btn-danger {
+  background: var(--main-color);
+  border-color: var(--main-color);
+}
+.empty-state {
+  text-align: center;
+  padding: 70px 20px;
+  border: 1px dashed #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+}
+.empty-state i {
+  font-size: 3rem;
+  color: var(--main-color);
+}
+.filter-panel,
+.summary-card {
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 20px;
+  background: white;
+  position: sticky;
+  top: 90px;
+}
+.cart-image {
+  width: 90px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: max-content;
+}
+.quantity button {
+  border: 0;
+  background: white;
+  width: 36px;
+  height: 38px;
+}
+.quantity span {
+  min-width: 32px;
+  text-align: center;
+}
+.icon-button {
+  border: 0;
+  background: transparent;
+  color: #8a1c1c;
+}
+.fade-out {
+  animation: fadeOut 0.4s forwards;
+}
+.global-spinner {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2100;
+  display: grid;
+  gap: 8px;
+}
+.app-toast {
+  min-width: 280px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #171717;
+  color: white;
+  box-shadow: var(--shadow);
+}
+.app-toast.error {
+  background: #a51d1d;
+}
+.app-toast button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 1.2rem;
+}
+.footer {
+  background: #171717;
+  color: white;
+  margin-top: auto;
+}
+.footer a,
+.footer a:hover {
+  color: white !important;
+  margin: 0 8px;
+}
+.reset-link {
+  border: 0;
+  background: transparent;
+  color: #ff7777;
+  padding: 0;
+  text-decoration: underline;
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+}
+.auth-card {
+  width: min(480px, 100%);
+  padding: 32px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.demo-box {
+  margin-top: 16px;
+  padding: 12px;
+  background: #f4f5f7;
+  border-radius: 6px;
+}

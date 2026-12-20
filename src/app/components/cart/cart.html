@@ -1,0 +1,78 @@
+<main class="container py-5">
+  <h1 class="mb-4">Shopping cart</h1>
+  @if (cart.items().length === 0) {
+    <div class="empty-state">
+      <i class="fa-solid fa-cart-shopping mb-3"></i>
+      <h2>Your cart is empty</h2>
+      <p>Discover cars ready for the road.</p>
+      <a routerLink="/cars" class="btn btn-danger">Browse cars</a>
+    </div>
+  } @else {
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <tbody>
+              @for (item of cart.items(); track item.carId) {
+                <tr [class.fade-out]="removing() === item.carId">
+                  <td><img [src]="item.imgUrl" [alt]="item.name" class="cart-image" /></td>
+                  <td>
+                    <a [routerLink]="['/cars', item.carId]" class="fw-bold text-dark">{{
+                      item.name
+                    }}</a>
+                    <div class="text-muted">
+                      {{ item.price | currency: 'USD' : 'symbol' : '1.0-0' }} each
+                    </div>
+                  </td>
+                  <td>
+                    <div class="quantity">
+                      <button
+                        type="button"
+                        aria-label="Decrease quantity"
+                        (click)="cart.setQuantity(item.carId, item.quantity - 1)"
+                      >
+                        −</button
+                      ><span>{{ item.quantity }}</span
+                      ><button
+                        type="button"
+                        aria-label="Increase quantity"
+                        [disabled]="item.quantity >= item.stock"
+                        (click)="cart.setQuantity(item.carId, item.quantity + 1)"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </td>
+                  <td class="fw-bold">
+                    {{ item.price * item.quantity | currency: 'USD' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td>
+                    <button
+                      class="icon-button"
+                      type="button"
+                      aria-label="Remove {{ item.name }}"
+                      (click)="remove(item.carId)"
+                    >
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="col-lg-4">
+        <div class="summary-card">
+          <h2 class="h4">Order summary</h2>
+          <div class="d-flex justify-content-between mt-3">
+            <span>Subtotal</span
+            ><strong>{{ cart.subtotal() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+          </div>
+          <p class="text-muted small mt-2">Shipping calculated at checkout.</p>
+          <a routerLink="/checkout" class="btn btn-danger w-100 mt-3">Proceed to checkout</a>
+        </div>
+      </aside>
+    </div>
+  }
+</main>

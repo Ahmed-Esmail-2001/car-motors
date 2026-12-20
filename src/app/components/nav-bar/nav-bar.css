@@ -1,0 +1,70 @@
+nav {
+  background-color: #1f1e1e;
+  backdrop-filter: blur(8px);
+}
+.selected {
+  font-weight: bolder;
+  border-bottom: 2px solid #e60000;
+}
+nav a {
+  color: rgb(255, 90, 90);
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: rgb(156, 35, 35);
+}
+:host {
+  display: block;
+}
+.navbar {
+  background: #171717;
+  --bs-navbar-color: white;
+  --bs-navbar-hover-color: #ff5555;
+}
+.navbar-brand,
+.navbar-brand:hover {
+  color: white;
+  font-weight: 800;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #d62828;
+  margin-right: 6px;
+}
+.nav-link {
+  color: white;
+}
+.nav-link.active {
+  color: #ff5555 !important;
+}
+.navbar-toggler {
+  color: white;
+  border-color: #555;
+}
+.icon-link {
+  color: white !important;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.badge-count {
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  background: #d62828;
+  color: white;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  min-width: 17px;
+  text-align: center;
+}
+.username {
+  color: white;
+}

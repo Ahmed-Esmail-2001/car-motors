@@ -1,0 +1,44 @@
+<main class="container py-5">
+  <h1 class="mb-4">My orders</h1>
+
+  @if (orders.loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-danger"></div>
+    </div>
+  } @else if (orders.error()) {
+    <div class="alert alert-danger">
+      {{ orders.error() }}
+      <button class="btn btn-sm btn-outline-danger ms-2" (click)="orders.load()">Retry</button>
+    </div>
+  } @else if (!orders.orders().length) {
+    <div class="empty-state">
+      <h2>No orders yet</h2>
+      <a routerLink="/cars" class="btn btn-danger">Start shopping</a>
+    </div>
+  } @else {
+    @for (order of orders.orders(); track order.id) {
+      <article class="summary-card mb-3">
+        <div class="d-flex justify-content-between flex-wrap">
+          <div>
+            <strong>{{ order.id }}</strong>
+            <div class="text-muted">{{ order.createdAt | date: 'medium' }}</div>
+          </div>
+          <span class="badge bg-success">{{ order.status }}</span>
+        </div>
+
+        @for (item of order.items; track item.carId) {
+          <div class="d-flex justify-content-between border-bottom py-2">
+            <span>{{ item.name }} × {{ item.quantity }}</span>
+            <strong>
+              {{ item.price * item.quantity | currency: 'USD' : 'symbol' : '1.0-0' }}
+            </strong>
+          </div>
+        }
+
+        <div class="text-end mt-3 h5">
+          Total {{ order.total | currency: 'USD' : 'symbol' : '1.0-0' }}
+        </div>
+      </article>
+    }
+  }
+</main>

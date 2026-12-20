@@ -1,0 +1,74 @@
+<main class="container py-5">
+  @if (loading()) {
+    <div class="text-center py-5"><div class="spinner-border text-danger"></div></div>
+  } @else if (error()) {
+    <div class="empty-state">
+      <i class="fa-solid fa-car-burst mb-3"></i>
+      <h1>Car not found</h1>
+      <p>{{ error() }}</p>
+      <a routerLink="/cars" class="btn btn-danger">Browse cars</a>
+    </div>
+  } @else if (car(); as car) {
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-7"><img class="detail-image" [src]="car.imgUrl" [alt]="car.name" /></div>
+      <div class="col-lg-5">
+        <span class="badge bg-dark mb-2">{{ car.brand }}</span>
+        <h1>{{ car.name }}</h1>
+        <p class="text-muted">
+          {{ car.category }} · {{ car.year }} · <i class="fa-solid fa-star text-warning"></i>
+          {{ car.rating }}
+        </p>
+        <h2 class="text-danger">{{ car.price | currency: 'USD' : 'symbol' : '1.0-0' }}</h2>
+        <p class="mt-3">{{ car.description }}</p>
+        @if (car.stock === 0) {
+          <div class="alert alert-secondary">Out of stock</div>
+        } @else {
+          <p class="stock-text">
+            <i class="fa-solid fa-circle-check"></i> {{ car.stock }} in stock
+          </p>
+          <div class="d-flex gap-2 mb-3">
+            <div class="quantity">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                (click)="setQuantity(quantity() - 1)"
+              >
+                −</button
+              ><span>{{ quantity() }}</span
+              ><button
+                type="button"
+                aria-label="Increase quantity"
+                (click)="setQuantity(quantity() + 1)"
+              >
+                +
+              </button>
+            </div>
+            <button class="btn btn-danger flex-grow-1" (click)="add()">
+              <i class="fa-solid fa-cart-plus me-2"></i>Add to cart
+            </button>
+          </div>
+        }
+        <button class="btn btn-outline-dark w-100" (click)="toggleWishlist()">
+          <i
+            [class]="
+              wishlist.has(car.id)
+                ? 'fa-solid fa-heart text-danger me-2'
+                : 'fa-regular fa-heart me-2'
+            "
+          ></i
+          >{{ wishlist.has(car.id) ? 'Remove from wishlist' : 'Add to wishlist' }}
+        </button>
+      </div>
+    </div>
+    @if (related().length) {
+      <section class="mt-5">
+        <h2>Related cars</h2>
+        <div class="row g-4 mt-1">
+          @for (item of related(); track item.id) {
+            <div class="col-sm-6 col-lg-3"><app-car-card [car]="item" /></div>
+          }
+        </div>
+      </section>
+    }
+  }
+</main>

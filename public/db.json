@@ -1,0 +1,34 @@
+{
+  "cars": [
+    {"id":"toyota-camry","name":"Toyota Camry","price":28500,"imgUrl":"images/cars/toyota-camry.jpg","stock":10,"rating":4.6,"brand":"Toyota","category":"economy","year":2023,"description":"The Camry pairs a refined ride with efficient everyday performance. It offers generous comfort and dependable value for daily driving."},
+    {"id":"toyota-rav4","name":"Toyota RAV4","price":32600,"imgUrl":"images/cars/toyota-rav4.jpg","stock":8,"rating":4.7,"brand":"Toyota","category":"suv","year":2024,"description":"The RAV4 is a versatile compact SUV built for commuting and weekend travel. Its spacious cabin and confident handling add everyday practicality."},
+    {"id":"honda-civic","name":"Honda Civic","price":24800,"imgUrl":"images/cars/honda-civic.jpg","stock":15,"rating":4.5,"brand":"Honda","category":"economy","year":2022,"description":"The Honda Civic delivers nimble handling and excellent fuel efficiency. A modern cabin and strong safety features make it an easy daily choice."},
+    {"id":"honda-cr-v","name":"Honda CR-V","price":31500,"imgUrl":"images/cars/honda-cr-v.jpg","stock":7,"rating":4.4,"brand":"Honda","category":"suv","year":2023,"description":"The CR-V combines flexible cargo space with a comfortable, quiet ride. It is designed for families, commuters, and active lifestyles."},
+    {"id":"ford-mustang","name":"Ford Mustang","price":42500,"imgUrl":"images/cars/ford-mustang.jpg","stock":5,"rating":4.8,"brand":"Ford","category":"sports","year":2024,"description":"The Mustang delivers classic performance style with modern road manners. Its potent engine range creates an unmistakable driving experience."},
+    {"id":"ford-bronco","name":"Ford Bronco","price":39800,"imgUrl":"images/cars/ford-bronco.jpg","stock":6,"rating":4.7,"brand":"Ford","category":"suv","year":2023,"description":"The Bronco brings rugged design and strong off-road capability. Removable features and capable hardware make adventure easy to plan."},
+    {"id":"bmw-m4","name":"BMW M4","price":78500,"imgUrl":"images/cars/bmw-m4.jpg","stock":3,"rating":4.9,"brand":"BMW","category":"sports","year":2024,"description":"The BMW M4 combines a high-output engine with precise chassis control. Its upscale interior makes intense performance feel refined."},
+    {"id":"bmw-x5","name":"BMW X5","price":68400,"imgUrl":"images/cars/bmw-x5.jpg","stock":4,"rating":4.6,"brand":"BMW","category":"suv","year":2022,"description":"The X5 offers luxury, power, and adaptable passenger space. Advanced technology supports both long trips and daily commutes."},
+    {"id":"tesla-model-3","name":"Tesla Model 3","price":39990,"imgUrl":"images/cars/tesla-model-3.jpg","stock":9,"rating":4.5,"brand":"Tesla","category":"electric","year":2024,"description":"Model 3 provides brisk electric acceleration and access to an expansive charging network. Minimalist technology keeps the cabin modern and focused."},
+    {"id":"tesla-model-y","name":"Tesla Model Y","price":44990,"imgUrl":"images/cars/tesla-model-y.jpg","stock":0,"rating":4.7,"brand":"Tesla","category":"electric","year":2023,"description":"Model Y blends SUV practicality with efficient electric performance. A flexible cabin and long-range capability suit a wide range of drivers."},
+    {"id":"tesla-model-s","name":"Tesla Model S","price":74990,"imgUrl":"images/cars/tesla-model-s.jpg","stock":2,"rating":4.8,"brand":"Tesla","category":"electric","year":2022,"description":"The Model S delivers exceptional electric range and dramatic acceleration. A premium cabin and advanced software create a distinctly modern experience."},
+    {"id":"ford-fiesta","name":"Ford Fiesta","price":17900,"imgUrl":"images/cars/ford-fiesta.jpg","stock":12,"rating":3.8,"brand":"Ford","category":"economy","year":2018,"description":"The Fiesta is a compact and easy-to-park city car. Efficient running costs and playful handling make it a practical value option."}
+  ],
+  "brands": [
+    {"id":"toyota","name":"Toyota","country":"Japan","description":"Reliable vehicles known for durability, efficiency, and thoughtful engineering.","imgUrl":"images/brands/toyota.jpg"},
+    {"id":"honda","name":"Honda","country":"Japan","description":"Innovative cars and SUVs recognized for quality, flexibility, and efficiency.","imgUrl":"images/brands/honda.jpg"},
+    {"id":"ford","name":"Ford","country":"United States","description":"An iconic American brand combining performance, utility, and bold design.","imgUrl":"images/brands/ford.jpg"},
+    {"id":"bmw","name":"BMW","country":"Germany","description":"A premium marque famous for dynamic driving and sophisticated technology.","imgUrl":"images/brands/bmw.jpg"},
+    {"id":"tesla","name":"Tesla","country":"United States","description":"An electric-vehicle pioneer focused on software-led design and rapid acceleration.","imgUrl":"images/brands/tesla.jpg"}
+  ],
+  "categories": [
+    {"id":"economy","name":"economy","description":"Affordable, efficient cars for everyday travel.","imgUrl":"images/categories/economy.jpg"},
+    {"id":"electric","name":"electric","description":"Zero-tailpipe-emission vehicles with modern technology.","imgUrl":"images/categories/electric.jpg"},
+    {"id":"sports","name":"sports","description":"Performance-focused cars with engaging handling.","imgUrl":"images/categories/sports.jpg"},
+    {"id":"suv","name":"suv","description":"Flexible vehicles with space and all-road confidence.","imgUrl":"images/categories/suv.jpg"}
+  ],
+  "users": [
+    {"id":"user-admin","username":"admin","email":"admin@carmotors.com","password":"admin123","phone":"01000000000","role":"admin"},
+    {"id":"user-jane","username":"jane_doe","email":"jane@example.com","password":"password456","phone":"01012345678","role":"customer"}
+  ],
+  "orders": []
+}

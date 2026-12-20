@@ -1,0 +1,40 @@
+.stat-card {
+  background: #171717;
+  color: white;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat-card strong {
+  color: #ff5555;
+  font-size: 1.8rem;
+}
+.table-panel {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.dialog-card,
+.confirm-card {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+}
+.confirm-card {
+  width: min(420px, 100%);
+}

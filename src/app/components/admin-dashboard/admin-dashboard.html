@@ -1,0 +1,187 @@
+<main class="container-fluid px-lg-5 py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <p class="text-danger fw-bold mb-1">Administration</p>
+      <h1>Inventory dashboard</h1>
+    </div>
+    <button class="btn btn-danger" type="button" (click)="openAdd()">
+      <i class="fa-solid fa-plus me-2"></i>Add car
+    </button>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <span>Cars</span><strong>{{ carsService.cars().length }}</strong>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <span>Units in stock</span><strong>{{ units() }}</strong>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <span>Inventory value</span
+        ><strong>{{ inventory() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <span>Orders</span><strong>{{ orders.orders().length }}</strong>
+      </div>
+    </div>
+  </div>
+  <div class="table-panel">
+    <div class="p-3">
+      <label for="admin-search" class="visually-hidden">Search inventory</label
+      ><input
+        id="admin-search"
+        class="form-control"
+        [value]="search()"
+        (input)="onSearchInput($event)"
+        placeholder="Search inventory"
+      />
+    </div>
+    @if (carsService.loading()) {
+      <div class="text-center py-5"><div class="spinner-border text-danger"></div></div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Car</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Year</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (car of filtered(); track car.id) {
+              <tr>
+                <td>
+                  <strong>{{ car.name }}</strong>
+                </td>
+                <td>{{ car.brand }}</td>
+                <td>{{ car.category }}</td>
+                <td>{{ car.price | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                <td>{{ car.stock }}</td>
+                <td>{{ car.year }}</td>
+                <td class="text-end">
+                  <button
+                    class="icon-button me-2"
+                    type="button"
+                    [attr.aria-label]="'Edit ' + car.name"
+                    (click)="openEdit(car)"
+                  >
+                    <i class="fa-solid fa-pen"></i></button
+                  ><button
+                    class="icon-button"
+                    type="button"
+                    [attr.aria-label]="'Delete ' + car.name"
+                    (click)="askDelete(car.id)"
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  @if (editorOpen()) {
+    <div class="dialog-backdrop">
+      <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+        <div class="d-flex justify-content-between">
+          <h2 id="editor-title" class="h4">{{ editingId() ? 'Edit car' : 'Add car' }}</h2>
+          <button type="button" class="icon-button" aria-label="Close" (click)="closeEditor()">
+            ×
+          </button>
+        </div>
+        <form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="name">Name</label
+            ><input id="name" class="form-control" formControlName="name" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="price">Price</label
+            ><input id="price" type="number" class="form-control" formControlName="price" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="stock">Stock</label
+            ><input id="stock" type="number" class="form-control" formControlName="stock" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="year">Year</label
+            ><input id="year" type="number" class="form-control" formControlName="year" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="rating">Rating</label
+            ><input
+              id="rating"
+              type="number"
+              step="0.1"
+              class="form-control"
+              formControlName="rating"
+            />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="brand">Brand</label
+            ><select id="brand" class="form-select" formControlName="brand">
+              <option value="">Select</option>
+              @for (brand of brandsService.brands(); track brand.id) {
+                <option [value]="brand.name">{{ brand.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="category">Category</label
+            ><select id="category" class="form-select" formControlName="category">
+              <option value="">Select</option>
+              @for (category of brandsService.categories(); track category.id) {
+                <option [value]="category.name">{{ category.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="image">Image URL</label
+            ><input id="image" class="form-control" formControlName="imgUrl" />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="description">Description</label
+            ><textarea
+              id="description"
+              class="form-control"
+              rows="3"
+              formControlName="description"
+            ></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button type="button" class="btn btn-outline-dark me-2" (click)="closeEditor()">
+              Cancel</button
+            ><button class="btn btn-danger" type="submit" [disabled]="form.invalid || saving()">
+              Save car
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+  @if (confirmId()) {
+    <div class="dialog-backdrop">
+      <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h2 id="confirm-title" class="h4">Delete this car?</h2>
+        <p>This action cannot be undone.</p>
+        <div class="text-end">
+          <button class="btn btn-outline-dark me-2" type="button" (click)="confirmId.set(null)">
+            Cancel</button
+          ><button class="btn btn-danger" type="button" (click)="deleteCar()">Delete</button>
+        </div>
+      </div>
+    </div>
+  }
+</main>

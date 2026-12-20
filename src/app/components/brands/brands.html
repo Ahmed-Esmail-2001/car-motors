@@ -1,0 +1,35 @@
+<main class="container py-5">
+  <header class="mb-4">
+    <p class="text-danger fw-bold mb-1">Manufacturers</p>
+    <h1>Popular brands</h1>
+  </header>
+  @if (brandsService.loading()) {
+    <div class="text-center py-5"><div class="spinner-border text-danger"></div></div>
+  } @else if (brandsService.error()) {
+    <div class="alert alert-danger">
+      {{ brandsService.error() }}
+      <button class="btn btn-sm btn-outline-danger" (click)="brandsService.load()">Retry</button>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (brand of brandsService.brands(); track brand.id) {
+        <div class="col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img [src]="brand.imgUrl" [alt]="brand.name" class="card-img-top brand-image" />
+            <div class="card-body">
+              <span class="text-danger fw-bold">{{ brand.country }}</span>
+              <h2 class="h4">{{ brand.name }}</h2>
+              <p>{{ brand.description }}</p>
+              <a
+                [routerLink]="['/cars']"
+                [queryParams]="{ brand: brand.name }"
+                class="btn btn-outline-dark"
+                >Explore {{ brand.name }}</a
+              >
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  }
+</main>

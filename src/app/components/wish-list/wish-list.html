@@ -1,0 +1,19 @@
+<main class="container py-5">
+  <h1 class="mb-4">My wishlist</h1>
+  @if (wishlist.ids().length === 0) {
+    <div class="empty-state">
+      <i class="fa-regular fa-heart mb-3"></i>
+      <h2>Your wishlist is empty</h2>
+      <p>Save cars you would like to compare.</p>
+      <a routerLink="/cars" class="btn btn-danger">Explore cars</a>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (car of carsService.cars(); track car.id) {
+        @if (wishlist.has(car.id)) {
+          <div class="col-sm-6 col-lg-3"><app-car-card [car]="car" /></div>
+        }
+      }
+    </div>
+  }
+</main>
